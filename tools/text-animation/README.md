@@ -19,7 +19,7 @@ Open `sample-render/preview.gif`. The two-second sample contains two tosses of a
 
 ## Animate with a text prompt
 
-Point to a local OpenAI-compatible server (example below), or provide the HTTPS base URL and model identifier of your provider. If the provider needs a key, set `OPENAI_API_KEY` in your shell; do not put it in the scene or send it in chat.
+Point to a local OpenAI-compatible server (example below), or provide the HTTPS base URL and model identifier of your provider. If the provider needs a key, set `OPENAI_API_KEY` in your shell; use only the key for that exact endpoint, and unset this variable for a local server that does not require auth. Do not put keys in the scene or send them in chat.
 
 ```sh
 python sprite_animation.py plan --assets sample/assets --base-url http://127.0.0.1:8000/v1 --model YOUR_MODEL --prompt "Монетка подлетает над ладонью дважды. Второй подброс выше. Зациклить." --out coin.json
@@ -54,6 +54,8 @@ Example (frame 48 is the matching terminal key, not another exported frame):
 - Bounds: 1–240 generated frames, 1–60 fps, canvas up to 2048 × 2048, at most 12 layers and a bounded total pixel budget. Whole sprites transform rigidly; multipart artwork needs multiple PNGs. No geometry rigging, sprite generation, camera or native editable key authoring in this version.
 
 ## Bring it into OpenToonz
+
+See the [optional script importer and stock CLI checks](native/README.md) for a layered handoff and native verification limits.
 
 - `frames/frame.0001.png`… is the composited sequence. `--layers` also emits full-canvas `layers/<id>/<id>.0001.png`… for each layer, bottom to top in `manifest.json`. This opens the option of keeping layers separate in OpenToonz; transforms are already baked into images, not magically turned back into native keys.
 - Match the project resolution and FPS to `manifest.json`. Load each sequence as a level, expose from row 1 and keep layer order. The GIF is a low-resolution preview with binary transparency; use PNG for final alpha and resolution.
